@@ -396,6 +396,24 @@ namespace Tests
         }
 
         [Fact]
+        public void WriteHelpForSubCommandNamesItsFullCommand()
+        {
+            // Arrange
+            var application = new KingpinApplication(console);
+            var command = application.Command("cmd1", "command1 help");
+            var subCommand = command.Command("cmd2", "command2 help");
+            subCommand.Argument("ref", "ref help");
+            // Act
+            var subject = new HelpGenerator(application, console);
+            var appText = subject.ReadResourceInExecutingAssembly("KingpinNet.Help.CommandHelp.liquid");
+            subject.Generate(subCommand, writer, appText);
+            // Assert
+            var result = writer.ToString();
+            output.WriteLine(result);
+            Assert.Contains($"usage:  cmd1 cmd2 [<ref>]", result);
+        }
+
+        [Fact]
         public void WriteGlobalCommandWithFlagAndExamples()
         {
             // Arrange

@@ -64,7 +64,8 @@ public class HelpGenerator
 
             var root = new ScriptObject();
             root["application"] = BuildApplicationObject(_application);
-            root["command"] = BuildCommandObject(command, command.Name);
+            // A command's path joins the names from the top-level command down with ':', so a sub-command's usage names them all.
+            root["command"] = BuildCommandObject(command, command.Path.Replace(':', ' '));
             var result = RenderWithRoot(template, root);
             result = result.Replace("\n", "").Replace("\r", "").Replace(NewLine, Environment.NewLine);
             output.Write(result);

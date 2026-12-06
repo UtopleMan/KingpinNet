@@ -39,7 +39,7 @@ public class BaseItem<T> : IItem
 
     protected CommandLineItem<T> Item { get; set; }
 
-    protected string Path => Item.Path;
+    protected internal string Path => Item.Path;
 
     public bool IsSet
     {
